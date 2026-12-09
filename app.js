@@ -515,40 +515,10 @@
   });
 
   // ---------- 移行（JSON読み込み） ----------
-  $('#importFile').addEventListener('change', (e) => {
+  $('#importFile').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     e.target.value = '';
-    if (file) importFile(file);
-  });
-
-  // PC: JSONファイルを画面にドラッグ＆ドロップで取り込み
-  let dragDepth = 0;
-  window.addEventListener('dragenter', (e) => {
-    if (!state.started || !e.dataTransfer?.types?.includes('Files')) return;
-    dragDepth++;
-    document.body.classList.add('dropping');
-  });
-  window.addEventListener('dragleave', () => {
-    if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dropping'); }
-  });
-  window.addEventListener('dragover', (e) => { if (state.started) e.preventDefault(); });
-  window.addEventListener('drop', (e) => {
-    if (!state.started) return;
-    e.preventDefault();
-    dragDepth = 0;
-    document.body.classList.remove('dropping');
-    const file = [...(e.dataTransfer?.files || [])].find((f) => /\.json$/i.test(f.name) || f.type === 'application/json');
-    if (file) importFile(file); else toast('JSONファイルをドロップしてください');
-  });
-
-  let importing = false;
-  async function importFile(file) {
-    if (importing) return;
-    importing = true;
-    try { await importFileInner(file); } finally { importing = false; }
-  }
-
-  async function importFileInner(file) {
+    if (!file) return;
     let list;
     try {
       const json = JSON.parse(await file.text());
@@ -589,10 +559,9 @@
     }
     await load();
     state.view = 'inbox';
-    window.scrollTo({ top: 0 });
     render();
     toast(`${done}件を「未分類」に追加しました`, 4000);
-  }
+  });
 
   // ---------- 共通 ----------
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
@@ -606,10 +575,6 @@
     await load();
     render();
     moreObserver.observe($('#sentinel'));
-    if (location.hash === '#import') {
-      history.replaceState(null, '', location.pathname);
-      toast('ダウンロードしたJSONを、この画面にドラッグ＆ドロップしてください', 6000);
-    }
     const pending = sessionStorage.getItem('xbm:pending');
     if (pending) {
       sessionStorage.removeItem('xbm:pending');
