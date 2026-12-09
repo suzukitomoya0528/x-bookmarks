@@ -2,6 +2,6 @@
 // anon(publishable)キーは公開しても大丈夫です（データはRLSで守られています）。
 // service_role(secret)キーは絶対にここに書かないでください。
 window.APP_CONFIG = {
-  SUPABASE_URL: 'https://nygmthmctdhkzlnapccx.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_p9H5rONdDBgxK0i-OgGKfA_YRmnVNwC',
+  SUPABASE_URL: 'https://YOUR-PROJECT-ID.supabase.co',
+  SUPABASE_ANON_KEY: 'YOUR-ANON-KEY',
 };

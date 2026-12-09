@@ -56,3 +56,9 @@ create policy "owner only" on public.bookmarks
   for all to authenticated
   using (public.is_owner(user_id))
   with check (public.is_owner(user_id));
+
+-- ブラウザ（ログイン済みユーザー）からテーブルを読み書きする権限
+-- ※ これがないと「permission denied for table ...」になる
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.folders   to authenticated;
+grant select, insert, update, delete on public.bookmarks to authenticated;
