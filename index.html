@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xブクマ帳</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xブクマ帳">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1419">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loading" class="center">読み込み中…</div>
+
+<div id="login" class="center" hidden>
+  <h1>Xブクマ帳</h1>
+  <p>Xのブックマークをフォルダで整理する、自分専用のツール</p>
+  <button id="loginBtn" class="primary big">Googleでログイン</button>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="row">
+      <h1>Xブクマ帳</h1>
+      <div class="tools">
+        <button id="addBtn" class="icon" aria-label="URLを追加">＋</button>
+        <button id="selectBtn">選択</button>
+        <button id="menuBtn" class="icon" aria-label="メニュー">⋯</button>
+      </div>
+    </div>
+    <input id="search" type="search" placeholder="本文・メモ・投稿者で検索" autocomplete="off">
+    <nav id="folders" class="chips"></nav>
+  </header>
+
+  <main id="list"></main>
+  <div id="sentinel"></div>
+
+  <div id="bulk" class="bulk" hidden>
+    <span id="bulkCount">0件</span>
+    <select id="bulkFolder"></select>
+    <button id="bulkMove" class="primary">移動</button>
+    <button id="bulkDel" class="danger">削除</button>
+  </div>
+</div>
+
+<!-- 保存・編集 -->
+<dialog id="saveDlg">
+  <form id="saveForm">
+    <h2 id="saveTitle">保存</h2>
+    <p id="saveNotice" class="notice" hidden></p>
+    <label>ポストのURL
+      <input id="saveUrl" type="text" inputmode="url" placeholder="https://x.com/…/status/…" required>
+    </label>
+    <p id="savePreview" class="preview"></p>
+    <label>フォルダ
+      <select id="saveFolder"></select>
+    </label>
+    <label>メモ（任意）
+      <textarea id="saveMemo" rows="3"></textarea>
+    </label>
+    <div class="actions">
+      <button type="button" data-close>キャンセル</button>
+      <button type="submit" id="saveOk" class="primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- フォルダ管理 -->
+<dialog id="folderDlg">
+  <h2>フォルダの管理</h2>
+  <ul id="folderEdit" class="folder-edit"></ul>
+  <form id="folderAdd" class="folder-add">
+    <input id="folderNew" type="text" placeholder="新しいフォルダ名" required>
+    <button type="submit" class="primary">追加</button>
+  </form>
+  <p class="hint">フォルダを削除すると、中のポストは「未分類」に戻ります。</p>
+  <div class="actions"><button type="button" data-close>閉じる</button></div>
+</dialog>
+
+<!-- メニュー -->
+<dialog id="menuDlg">
+  <h2>メニュー</h2>
+  <div class="menu">
+    <button type="button" id="mFolders">フォルダの管理</button>
+    <button type="button" id="mImport">JSONを読み込む（移行）</button>
+    <button type="button" id="mExport">JSONで書き出す（バックアップ）</button>
+    <button type="button" id="mLogout">ログアウト</button>
+  </div>
+  <p id="whoami" class="hint"></p>
+  <div class="actions"><button type="button" data-close>閉じる</button></div>
+</dialog>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
